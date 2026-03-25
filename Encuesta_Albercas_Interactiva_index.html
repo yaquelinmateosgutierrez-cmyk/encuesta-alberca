@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Automatizado de Mantenimiento de Albercas - Encuesta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .question-group {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .question-group.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .question-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 15px;
+            margin-top: 3px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .text-input,
+        .email-input,
+        .textarea-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .text-input:focus,
+        .email-input:focus,
+        .textarea-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .scale-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .scale-option input {
+            display: block;
+            width: 100%;
+            height: 40px;
+            margin-bottom: 5px;
+        }
+
+        .scale-option label {
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+            display: block;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-prev {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-prev:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-prev:disabled,
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .page-counter {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .conditional-text {
+            background: #f0f4ff;
+            padding: 10px;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .question-title {
+                font-size: 16px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+
+        .section-title {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section-title h3 {
+            color: #667eea;
+            font-size: 16px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏊 Sistema Automatizado de Mantenimiento de Albercas</h1>
+            <p>Encuesta para Empresarios y Clientes Particulares</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <div class="page-counter">
+                <span id="pageCounter">Pregunta 1 de 40</span>
+            </div>
+
+            <!-- PREGUNTA 1: Tipo de Cliente -->
+            <div class="question-group active" id="q1">
+                <div class="section-title">
+                    <h3>SECCIÓN 1: INFORMACIÓN GENERAL</h3>
+                    <p>Ayúdanos a conocer mejor tu perfil</p>
+                </div>
+                <div class="question-title">¿Cuál es su categoría? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="tipoCliente" value="empresario" id="op1a" required>
+                    <label for="op1a">SOY EMPRESARIO/GERENTE (Hotel, Resort, Condominio, Club)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="tipoCliente" value="particular" id="op1b" required>
+                    <label for="op1b">SOY CLIENTE PARTICULAR (Casa, Villa, Departamento)</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 2: Tipo de Propiedad -->
+            <div class="question-group" id="q2">
+                <div class="question-title">¿Cuál es su tipo de propiedad? <span class="required">*</span></div>
+                <div id="tipoPropiedad"></div>
+            </div>
+
+            <!-- PREGUNTA 3: Cantidad de Albercas -->
+            <div class="question-group" id="q3">
+                <div class="question-title">¿Cuántas albercas tiene o administra? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="cantidadAlbercas" value="1" id="op3a" required>
+                    <label for="op3a">1 alberca</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="cantidadAlbercas" value="2-5" id="op3b" required>
+                    <label for="op3b">2-5 albercas</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="cantidadAlbercas" value="6-10" id="op3c" required>
+                    <label for="op3c">6-10 albercas</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="cantidadAlbercas" value="mas10" id="op3d" required>
+                    <label for="op3d">Más de 10 albercas</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 4: Capacidad de Albercas -->
+            <div class="question-group" id="q4">
+                <div class="question-title">¿Cuál es la capacidad promedio de su(s) alberca(s)? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="capacidad" value="pequeña" id="op4a" required>
+                    <label for="op4a">Pequeña (menos de 20,000 litros)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="capacidad" value="mediana" id="op4b" required>
+                    <label for="op4b">Mediana (20,000 - 50,000 litros)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="capacidad" value="grande" id="op4c" required>
+                    <label for="op4c">Grande (50,000 - 100,000 litros)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="capacidad" value="muyGrande" id="op4d" required>
+                    <label for="op4d">Muy grande (más de 100,000 litros)</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 5: Responsable del Mantenimiento -->
+            <div class="question-group" id="q5">
+                <div class="question-title">¿Quién es responsable del mantenimiento? <span class="required">*</span></div>
+                <div id="responsable"></div>
+            </div>
+
+            <!-- PREGUNTA 6: Frecuencia de Mantenimiento -->
+            <div class="question-group" id="q6">
+                <div class="question-title">¿Con qué frecuencia se realiza el mantenimiento? <span class="required">*</span></div>
+                <div id="frecuencia"></div>
+            </div>
+
+            <!-- PREGUNTA 7: Principal Desafío -->
+            <div class="question-group" id="q7">
+                <div class="section-title">
+                    <h3>SECCIÓN 2: SITUACIÓN ACTUAL Y DESAFÍOS</h3>
+                    <p>Cuéntanos sobre tus principales desafíos</p>
+                </div>
+                <div class="question-title">¿Cuál es su principal desafío en el mantenimiento actual? <span class="required">*</span></div>
+                <div id="desafio"></div>
+            </div>
+
+            <!-- PREGUNTA 8: Frecuencia de Pruebas -->
+            <div class="question-group" id="q8">
+                <div class="question-title">¿Con qué frecuencia realiza pruebas de calidad del agua? <span class="required">*</span></div>
+                <div id="frecuenciaPruebas"></div>
+            </div>
+
+            <!-- PREGUNTA 9: Problemas de Calidad -->
+            <div class="question-group" id="q9">
+                <div class="question-title">¿Ha tenido problemas graves de calidad del agua? <span class="required">*</span></div>
+                <div id="problemasCalidad"></div>
+            </div>
+
+            <!-- PREGUNTA 10: Gasto Mensual -->
+            <div class="question-group" id="q10">
+                <div class="question-title">¿Cuál es su gasto mensual en mantenimiento? <span class="required">*</span></div>
+                <div id="gastoMensual"></div>
+            </div>
+
+            <!-- PREGUNTA 11: Importancia de Automatización -->
+            <div class="question-group" id="q11">
+                <div class="section-title">
+                    <h3>SECCIÓN 3: INTERÉS EN LA SOLUCIÓN</h3>
+                    <p>¿Qué tan interesado estás en nuestro sistema?</p>
+                </div>
+                <div class="question-title">¿Qué tan importante es la AUTOMATIZACIÓN DEL MONITOREO? <span class="required">*</span></div>
+                <div class="scale-container">
+                    <div class="scale-option">
+                        <input type="radio" name="importanciaAuto" value="1" id="scale11_1" required>
+                        <label for="scale11_1">No importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="importanciaAuto" value="2" id="scale11_2" required>
+                        <label for="scale11_2">Poco</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="importanciaAuto" value="3" id="scale11_3" required>
+                        <label for="scale11_3">Regular</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="importanciaAuto" value="4" id="scale11_4" required>
+                        <label for="scale11_4">Importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="importanciaAuto" value="5" id="scale11_5" required>
+                        <label for="scale11_5">Muy importante</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 12: Monitoreo desde Celular -->
+            <div class="question-group" id="q12">
+                <div class="question-title">¿Qué tan importante es MONITOREAR DESDE SU CELULAR en tiempo real? <span class="required">*</span></div>
+                <div id="subtituloMonitoreo"></div>
+                <div class="scale-container">
+                    <div class="scale-option">
+                        <input type="radio" name="monitoreoMovil" value="1" id="scale12_1" required>
+                        <label for="scale12_1">No importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="monitoreoMovil" value="2" id="scale12_2" required>
+                        <label for="scale12_2">Poco</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="monitoreoMovil" value="3" id="scale12_3" required>
+                        <label for="scale12_3">Regular</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="monitoreoMovil" value="4" id="scale12_4" required>
+                        <label for="scale12_4">Importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="monitoreoMovil" value="5" id="scale12_5" required>
+                        <label for="scale12_5">Muy importante</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 13: Alertas Automáticas -->
+            <div class="question-group" id="q13">
+                <div class="question-title">¿Le interesaría recibir ALERTAS AUTOMÁTICAS ante anomalías? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="alertas" value="muyInteresado" id="op13a" required>
+                    <label for="op13a">Muy interesado</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="alertas" value="interesado" id="op13b" required>
+                    <label for="op13b">Interesado</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="alertas" value="moderado" id="op13c" required>
+                    <label for="op13c">Moderadamente interesado</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="alertas" value="poco" id="op13d" required>
+                    <label for="op13d">Poco interesado</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="alertas" value="nada" id="op13e" required>
+                    <label for="op13e">No me interesa</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 14: Característica Más Valiosa -->
+            <div class="question-group" id="q14">
+                <div class="question-title">¿Cuál característica le parece más valiosa? <span class="required">*</span></div>
+                <div id="caracteristicas"></div>
+            </div>
+
+            <!-- PREGUNTA 15: Energía Solar -->
+            <div class="question-group" id="q15">
+                <div class="question-title">¿Consideraría usar energía solar complementaria? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="energiaSolar" value="definiSi" id="op15a" required>
+                    <label for="op15a">Definitivamente sí</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="energiaSolar" value="probSi" id="op15b" required>
+                    <label for="op15b">Probablemente sí</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="energiaSolar" value="indiferente" id="op15c" required>
+                    <label for="op15c">Indiferente</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="energiaSolar" value="probNo" id="op15d" required>
+                    <label for="op15d">Probablemente no</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="energiaSolar" value="defiNo" id="op15e" required>
+                    <label for="op15e">Definitivamente no</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 16: Acceso a Internet -->
+            <div class="question-group" id="q16">
+                <div class="section-title">
+                    <h3>SECCIÓN 4: ASPECTO TÉCNICO</h3>
+                    <p>Información sobre tu infraestructura</p>
+                </div>
+                <div class="question-title">¿Tiene acceso confiable a internet (Wi-Fi) donde está la alberca? <span class="required">*</span></div>
+                <div id="internet"></div>
+            </div>
+
+            <!-- PREGUNTA 17: Comodidad con Apps -->
+            <div class="question-group" id="q17">
+                <div class="question-title">¿Qué tan cómodo se siente usando aplicaciones móviles? <span class="required">*</span></div>
+                <div class="scale-container">
+                    <div class="scale-option">
+                        <input type="radio" name="comodidadApps" value="1" id="scale17_1" required>
+                        <label for="scale17_1">Muy incómodo</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="comodidadApps" value="2" id="scale17_2" required>
+                        <label for="scale17_2">Incómodo</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="comodidadApps" value="3" id="scale17_3" required>
+                        <label for="scale17_3">Neutral</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="comodidadApps" value="4" id="scale17_4" required>
+                        <label for="scale17_4">Cómodo</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="comodidadApps" value="5" id="scale17_5" required>
+                        <label for="scale17_5">Muy cómodo</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 18: Disposición a Invertir -->
+            <div class="question-group" id="q18">
+                <div class="section-title">
+                    <h3>SECCIÓN 5: INVERSIÓN ECONÓMICA</h3>
+                    <p>Información sobre tu presupuesto</p>
+                </div>
+                <div class="question-title">¿Estaría dispuesto a invertir en automatización? <span class="required">*</span></div>
+                <div id="disposicionInvertir"></div>
+            </div>
+
+            <!-- PREGUNTA 19: Rango de Precio -->
+            <div class="question-group" id="q19">
+                <div class="question-title">¿Cuál sería el rango de precio aceptable? <span class="required">*</span></div>
+                <div id="rangoPrecio"></div>
+            </div>
+
+            <!-- PREGUNTA 20: Retorno Esperado -->
+            <div class="question-group" id="q20">
+                <div class="question-title">¿Qué retorno esperaría de la inversión? <span class="required">*</span></div>
+                <div id="retornoEsperado"></div>
+            </div>
+
+            <!-- PREGUNTA 21: Ahorro Mensual -->
+            <div class="question-group" id="q21">
+                <div class="question-title">¿Cuál sería el ahorro mensual esperado? <span class="required">*</span></div>
+                <div id="ahorroMensual"></div>
+            </div>
+
+            <!-- PREGUNTA 22: Frecuencia de Información -->
+            <div class="question-group" id="q22">
+                <div class="section-title">
+                    <h3>SECCIÓN 6: EXPECTATIVAS Y BENEFICIOS</h3>
+                    <p>¿Cómo prefieres recibir información?</p>
+                </div>
+                <div class="question-title">¿Con qué frecuencia le gustaría recibir información? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="frecuenciaInfo" value="tiempoReal" id="op22a" required>
+                    <label for="op22a">Tiempo real (constante actualización)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="frecuenciaInfo" value="diaria" id="op22b" required>
+                    <label for="op22b">Diaria</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="frecuenciaInfo" value="semanal" id="op22c" required>
+                    <label for="op22c">Semanal</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="frecuenciaInfo" value="mensual" id="op22d" required>
+                    <label for="op22d">Mensual</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="frecuenciaInfo" value="alertas" id="op22e" required>
+                    <label for="op22e">Solo alertas cuando hay anomalías</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 23: Parámetro Importante -->
+            <div class="question-group" id="q23">
+                <div class="question-title">¿Qué parámetro es más importante monitorear? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="parametro" value="pH" id="op23a" required>
+                    <label for="op23a">pH del agua</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="parametro" value="cloro" id="op23b" required>
+                    <label for="op23b">Nivel de cloro</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="parametro" value="temperatura" id="op23c" required>
+                    <label for="op23c">Temperatura</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="parametro" value="alcalinidad" id="op23d" required>
+                    <label for="op23d">Alcalinidad</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="parametro" value="todos" id="op23e" required>
+                    <label for="op23e">Todos son igualmente importantes</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 24: Importancia Normativas -->
+            <div class="question-group" id="q24">
+                <div class="section-title">
+                    <h3>SECCIÓN 7: NORMATIVAS Y RESPONSABILIDAD</h3>
+                    <p>Consideraciones legales y operativas</p>
+                </div>
+                <div class="question-title">¿Qué tan importante es cumplir normativas de salud? <span class="required">*</span></div>
+                <div id="subtituloNormativas"></div>
+                <div class="scale-container">
+                    <div class="scale-option">
+                        <input type="radio" name="normativas" value="1" id="scale24_1" required>
+                        <label for="scale24_1">No importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="normativas" value="2" id="scale24_2" required>
+                        <label for="scale24_2">Poco</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="normativas" value="3" id="scale24_3" required>
+                        <label for="scale24_3">Regular</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="normativas" value="4" id="scale24_4" required>
+                        <label for="scale24_4">Importante</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="normativas" value="5" id="scale24_5" required>
+                        <label for="scale24_5">Crítico/Muy importante</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 25: Reportes -->
+            <div class="question-group" id="q25">
+                <div class="question-title">¿Necesita generar reportes/evidencia de mantenimiento? <span class="required">*</span></div>
+                <div id="reportes"></div>
+            </div>
+
+            <!-- PREGUNTA 26: Seguridad de Datos -->
+            <div class="question-group" id="q26">
+                <div class="section-title">
+                    <h3>SECCIÓN 8: SEGURIDAD Y CONFIANZA</h3>
+                    <p>Tu privacidad es importante</p>
+                </div>
+                <div class="question-title">¿Qué tan preocupado está por la seguridad de datos? <span class="required">*</span></div>
+                <div class="scale-container">
+                    <div class="scale-option">
+                        <input type="radio" name="seguridad" value="1" id="scale26_1" required>
+                        <label for="scale26_1">No me preocupa</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="seguridad" value="2" id="scale26_2" required>
+                        <label for="scale26_2">Poco</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="seguridad" value="3" id="scale26_3" required>
+                        <label for="scale26_3">Regular</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="seguridad" value="4" id="scale26_4" required>
+                        <label for="scale26_4">Preocupado</label>
+                    </div>
+                    <div class="scale-option">
+                        <input type="radio" name="seguridad" value="5" id="scale26_5" required>
+                        <label for="scale26_5">Muy preocupado</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 27: Confianza Nube -->
+            <div class="question-group" id="q27">
+                <div class="question-title">¿Confía en sistemas de almacenamiento en la nube? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="confianzaNube" value="totalSi" id="op27a" required>
+                    <label for="op27a">Totalmente confío</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="confianzaNube" value="bastante" id="op27b" required>
+                    <label for="op27b">Confío bastante</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="confianzaNube" value="neutral" id="op27c" required>
+                    <label for="op27c">Neutral</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="confianzaNube" value="desconfio" id="op27d" required>
+                    <label for="op27d">Desconfío un poco</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="confianzaNube" value="totalNo" id="op27e" required>
+                    <label for="op27e">Totalmente desconfío</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 28: Principal Obstáculo -->
+            <div class="question-group" id="q28">
+                <div class="section-title">
+                    <h3>SECCIÓN 9: OBSTÁCULOS Y SOPORTE</h3>
+                    <p>¿Qué podría frenar tu decisión?</p>
+                </div>
+                <div class="question-title">¿Cuál sería el principal obstáculo para adoptar la solución? <span class="required">*</span></div>
+                <div id="obstaculo"></div>
+            </div>
+
+            <!-- PREGUNTA 29: Tipo de Soporte -->
+            <div class="question-group" id="q29">
+                <div class="question-title">¿Qué tipo de soporte técnico prefiere? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="checkbox" name="soporte" value="presencial" id="op29a">
+                    <label for="op29a">Capacitación presencial</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="soporte" value="video" id="op29b">
+                    <label for="op29b">Tutoriales en video</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="soporte" value="chat" id="op29c">
+                    <label for="op29c">Chat en línea/WhatsApp</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="soporte" value="telefonico" id="op29d">
+                    <label for="op29d">Llamadas telefónicas</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="soporte" value="email" id="op29e">
+                    <label for="op29e">Email</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 30: Cliente Piloto -->
+            <div class="question-group" id="q30">
+                <div class="question-title">¿Estaría interesado en ser cliente piloto (con beneficios especiales)? <span class="required">*</span></div>
+                <div id="clientePiloto"></div>
+            </div>
+
+            <!-- PREGUNTA 31: Características Adicionales -->
+            <div class="question-group" id="q31">
+                <div class="section-title">
+                    <h3>SECCIÓN 10: RETROALIMENTACIÓN GENERAL</h3>
+                    <p>Tu opinión nos ayuda a mejorar</p>
+                </div>
+                <div class="question-title">¿Qué característica adicional le gustaría que tuviera el sistema? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="checkbox" name="caracteristicasAdd" value="reportes" id="op31a">
+                    <label for="op31a">Reportes automáticos</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="caracteristicasAdd" value="integracion" id="op31b">
+                    <label for="op31b">Integración con otras plataformas</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="caracteristicasAdd" value="multiple" id="op31c">
+                    <label for="op31c">Control de múltiples albercas</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="caracteristicasAdd" value="historial" id="op31d">
+                    <label for="op31d">Historial de gastos</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="caracteristicasAdd" value="recomendaciones" id="op31e">
+                    <label for="op31e">Recomendaciones de mantenimiento preventivo</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 32: Comentarios -->
+            <div class="question-group" id="q32">
+                <div class="question-title">Comentarios, sugerencias o preocupaciones adicionales:</div>
+                <textarea class="textarea-input" name="comentarios" placeholder="Cuéntanos qué piensas..."></textarea>
+            </div>
+
+            <!-- PREGUNTA 33: Cómo se Enteró -->
+            <div class="question-group" id="q33">
+                <div class="question-title">¿Cómo se enteró de nuestra solución? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="comoEntero" value="redes" id="op33a" required>
+                    <label for="op33a">Redes sociales</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="comoEntero" value="recomendacion" id="op33b" required>
+                    <label for="op33b">Recomendación de un amigo/colega</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="comoEntero" value="internet" id="op33c" required>
+                    <label for="op33c">Búsqueda en internet</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="comoEntero" value="anuncio" id="op33d" required>
+                    <label for="op33d">Anuncio local</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="comoEntero" value="contacto" id="op33e" required>
+                    <label for="op33e">Contacto directo</label>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 34: Nombre -->
+            <div class="question-group" id="q34">
+                <div class="section-title">
+                    <h3>SECCIÓN 11: DATOS DE CONTACTO</h3>
+                    <p>Para poder seguir en contacto contigo</p>
+                </div>
+                <div class="question-title">Nombre completo: <span class="required">*</span></div>
+                <input type="text" class="text-input" name="nombre" placeholder="Tu nombre completo" required>
+            </div>
+
+            <!-- PREGUNTA 35: Empresa/Propiedad -->
+            <div class="question-group" id="q35">
+                <div class="question-title">Empresa/Propiedad:</div>
+                <input type="text" class="text-input" name="empresa" placeholder="Nombre de tu empresa o propiedad">
+            </div>
+
+            <!-- PREGUNTA 36: Teléfono -->
+            <div class="question-group" id="q36">
+                <div class="question-title">Teléfono: <span class="required">*</span></div>
+                <input type="tel" class="text-input" name="telefono" placeholder="+56 9 XXXX XXXX" required>
+            </div>
+
+            <!-- PREGUNTA 37: Email -->
+            <div class="question-group" id="q37">
+                <div class="question-title">Email: <span class="required">*</span></div>
+                <input type="email" class="email-input" name="email" placeholder="tu@email.com" required>
+            </div>
+
+            <!-- PREGUNTA 38: Ubicación -->
+            <div class="question-group" id="q38">
+                <div class="question-title">Ubicación (ciudad/zona):</div>
+                <input type="text" class="text-input" name="ubicacion" placeholder="Tu ciudad o zona">
+            </div>
+
+            <!-- PREGUNTA 39: Contacto Permitido -->
+            <div class="question-group" id="q39">
+                <div class="question-title">¿Puedo contactarle para un seguimiento? <span class="required">*</span></div>
+                <div class="option">
+                    <input type="radio" name="contactoPermitido" value="telefono" id="op39a" required>
+                    <label for="op39a">Sí, por teléfono</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="contactoPermitido" value="email" id="op39b" required>
+                    <label for="op39b">Sí, por email</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="contactoPermitido" value="whatsapp" id="op39c" required>
+                    <label for="op39c">Sí, por WhatsApp</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="contactoPermitido" value="no" id="op39d" required>
+                    <label for="op39d">No</label>
+                </div>
+            </div>
+
+            <!-- MENSAJE DE ÉXITO -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✓</div>
+                <h2>¡Gracias por completar la encuesta!</h2>
+                <p>Tus respuestas son valiosas para nosotros y nos ayudarán a desarrollar la solución perfecta para tus necesidades.</p>
+                <p style="margin-top: 20px; color: #999; font-size: 13px;">En breve nos contactaremos contigo para ofrecerte más información y beneficios especiales.</p>
+                <button onclick="location.reload()" class="btn-next" style="margin-top: 30px;">Nueva Encuesta</button>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-prev" id="btnPrev" onclick="previousQuestion()" disabled>← Anterior</button>
+                <button class="btn-next" id="btnNext" onclick="nextQuestion()">Siguiente →</button>
+                <button class="btn-submit" id="btnSubmit" onclick="submitForm()" style="display: none;">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        const totalQuestions = 39;
+        const tipoCliente = {};
+        const formData = {};
+
+        // Opciones condicionadas para Empresario vs Particular
+        const opcionesCondicionales = {
+            tipoPropiedad: {
+                empresario: [
+                    "Hotel o Resort",
+                    "Condominio o Desarrollador residencial",
+                    "Club o Centro recreativo",
+                    "Empresa de servicios turísticos",
+                    "Otro (por favor especifique)"
+                ],
+                particular: [
+                    "Casa propia",
+                    "Villa o casa de verano",
+                    "Departamento/Condominio",
+                    "Casa en renta (que administro)",
+                    "Otro (por favor especifique)"
+                ]
+            },
+            responsable: {
+                empresario: [
+                    "Personal interno dedicado",
+                    "Empresa contratada de servicios",
+                    "Combinación de personal interno y externo",
+                    "Combinación de personal y empresa especializada",
+                    "Terceros rotativos sin experiencia"
+                ],
+                particular: [
+                    "Yo mismo/a",
+                    "Un empleado de tiempo completo",
+                    "Un empleado de tiempo parcial",
+                    "Empresa de servicios contratada",
+                    "Un vecino o amigo que me ayuda"
+                ]
+            },
+            frecuencia: {
+                empresario: [
+                    "Diariamente (múltiples veces)",
+                    "Diariamente (una vez)",
+                    "3-4 veces por semana",
+                    "2-3 veces por semana",
+                    "Una vez por semana o menos"
+                ],
+                particular: [
+                    "Diariamente",
+                    "3-4 veces por semana",
+                    "2 veces por semana",
+                    "Una vez por semana",
+                    "Irregular (cuando es necesario)"
+                ]
+            },
+            desafio: {
+                empresario: [
+                    "Garantizar consistencia en la calidad del agua",
+                    "Cumplir con normativas de salud e higiene",
+                    "Control de múltiples albercas simultáneamente",
+                    "Costo elevado de personal y químicos",
+                    "Errores en dosificación de químicos",
+                    "Quejas de huéspedes/clientes por calidad del agua",
+                    "Falta de registros y documentación",
+                    "Otro (por favor especifique)"
+                ],
+                particular: [
+                    "Control manual y complicado del pH y cloro",
+                    "No sé exactamente cuándo agregar químicos",
+                    "Consume mucho tiempo",
+                    "Inversión económica constante",
+                    "Agua turbia o con algas frecuentemente",
+                    "Desconozco si lo estoy haciendo correctamente",
+                    "Otro (por favor especifique)"
+                ]
+            },
+            frecuenciaPruebas: {
+                empresario: [
+                    "Múltiples veces al día (automatizado)",
+                    "2-3 veces al día (manual)",
+                    "Una vez al día",
+                    "3-5 veces por semana",
+                    "Una o dos veces por semana",
+                    "Menos de una vez por semana"
+                ],
+                particular: [
+                    "Diariamente",
+                    "2-3 veces por semana",
+                    "Una vez por semana",
+                    "Cada 2-3 semanas",
+                    "Cuando noto algo anormal",
+                    "Casi nunca"
+                ]
+            },
+            problemasCalidad: {
+                empresario: [
+                    "Frecuentemente (impacta huéspedes/clientes)",
+                    "Ocasionalmente",
+                    "Raramente",
+                    "Nunca, mantenemos excelente control",
+                    "No sé (falta de monitoreo)"
+                ],
+                particular: [
+                    "Frecuentemente (agua verde, turbia)",
+                    "Ocasionalmente",
+                    "Raramente",
+                    "Nunca",
+                    "No estoy seguro"
+                ]
+            },
+            gastoMensual: {
+                empresario: [
+                    "$500 - $1,000",
+                    "$1,000 - $2,500",
+                    "$2,500 - $5,000",
+                    "$5,000 - $10,000",
+                    "Más de $10,000",
+                    "No tengo idea exacta"
+                ],
+                particular: [
+                    "Menos de $100",
+                    "$100 - $250",
+                    "$250 - $500",
+                    "$500 - $1,000",
+                    "Más de $1,000",
+                    "No tengo presupuesto definido"
+                ]
+            },
+            caracteristicas: {
+                empresario: [
+                    "Medición automática y continua (pH, cloro, temperatura)",
+                    "Dosificación automática de químicos",
+                    "Análisis inteligente y predicción de problemas",
+                    "Cumplimiento de normativas y reportes",
+                    "Reducción de costos operativos",
+                    "Control de múltiples albercas desde un panel",
+                    "Historial y trazabilidad de datos"
+                ],
+                particular: [
+                    "Que sea automático y yo no deba hacer nada",
+                    "Monitoreo desde mi celular",
+                    "Alertas cuando algo anda mal",
+                    "Información clara sobre qué hacer",
+                    "Ahorrar dinero en químicos",
+                    "Agua siempre cristalina y segura"
+                ]
+            },
+            internet: {
+                empresario: [
+                    "Sí, excelente cobertura (fundamental para operaciones)",
+                    "Sí, buena cobertura",
+                    "Regular, pero funcionable",
+                    "Limitada",
+                    "No tengo internet"
+                ],
+                particular: [
+                    "Sí, excelente cobertura",
+                    "Sí, buena cobertura",
+                    "Regular",
+                    "Limitada",
+                    "No tengo internet"
+                ]
+            },
+            disposicionInvertir: {
+                empresario: [
+                    "Definitivamente sí (mejora operativa y rentabilidad)",
+                    "Probablemente sí (si el ROI es claro)",
+                    "Tal vez (depende del análisis costo-beneficio)",
+                    "Probablemente no (presupuesto limitado)",
+                    "Definitivamente no"
+                ],
+                particular: [
+                    "Definitivamente sí (vale la tranquilidad)",
+                    "Probablemente sí",
+                    "Tal vez (depende del precio)",
+                    "Probablemente no",
+                    "Definitivamente no"
+                ]
+            },
+            rangoPrecio: {
+                empresario: [
+                    "$3,000 - $5,000",
+                    "$5,000 - $10,000",
+                    "$10,000 - $20,000",
+                    "Más de $20,000",
+                    "Depende del ROI esperado"
+                ],
+                particular: [
+                    "Menos de $1,000",
+                    "$1,000 - $2,500",
+                    "$2,500 - $5,000",
+                    "$5,000 - $10,000",
+                    "Más de $10,000"
+                ]
+            },
+            retornoEsperado: {
+                empresario: [
+                    "Reducción de costos (químicos, personal)",
+                    "Mejor servicio y satisfacción de clientes",
+                    "Cumplimiento de normativas legales",
+                    "Reducción de reclamos/demandas",
+                    "Aumento de ocupación/tarifa",
+                    "Combinación de los anteriores"
+                ],
+                particular: [
+                    "Ahorrar en químicos",
+                    "Ahorrar tiempo y esfuerzo",
+                    "Tranquilidad y seguridad",
+                    "Agua siempre en óptimas condiciones",
+                    "Poder disfrutar sin preocupaciones"
+                ]
+            },
+            ahorroMensual: {
+                empresario: [
+                    "10-15% (reducción de químicos)",
+                    "15-25% (químicos + personal reducido)",
+                    "25-40% (automatización completa)",
+                    "Más de 40%",
+                    "No se espera ahorro, pero mejora servicio"
+                ],
+                particular: [
+                    "Menos de 10%",
+                    "10-20%",
+                    "20-30%",
+                    "30-50%",
+                    "No importa el costo, quiero comodidad"
+                ]
+            },
+            reportes: {
+                empresario: [
+                    "Sí, es requisito legal/regulatorio",
+                    "Sí, para auditorías internas",
+                    "Sí, para clientes/huéspedes",
+                    "No, pero sería útil",
+                    "No es necesario"
+                ],
+                particular: [
+                    "Sí (para vender/rentar la propiedad)",
+                    "No, pero sería útil tener registro",
+                    "No me interesa"
+                ]
+            },
+            obstaculo: {
+                empresario: [
+                    "Costo inicial",
+                    "Complejidad técnica",
+                    "Integración con sistemas existentes",
+                    "Falta de confianza en la tecnología",
+                    "Falta de soporte técnico",
+                    "Cambio en procesos establecidos",
+                    "Resistencia del personal"
+                ],
+                particular: [
+                    "Costo inicial",
+                    "Complejidad técnica",
+                    "Falta de confianza en la tecnología",
+                    "Dudas sobre su eficacia",
+                    "Falta de soporte técnico",
+                    "No sé cómo instalar"
+                ]
+            },
+            clientePiloto: {
+                empresario: [
+                    "Definitivamente sí (con descuento)",
+                    "Probablemente sí",
+                    "Tal vez",
+                    "Probablemente no",
+                    "Definitivamente no"
+                ],
+                particular: [
+                    "Definitivamente sí",
+                    "Probablemente sí",
+                    "Tal vez",
+                    "Probablemente no",
+                    "Definitivamente no"
+                ]
+            }
+        };
+
+        function renderConditionalQuestion(questionId, options) {
+            const container = document.getElementById(questionId);
+            container.innerHTML = '';
+            
+            const fieldName = questionId.replace('q', '').toLowerCase();
+            let inputType = 'radio';
+            
+            options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                const id = `op_${questionId}_${index}`;
+                const input = document.createElement('input');
+                input.type = inputType;
+                input.name = questionId;
+                input.value = option;
+                input.id = id;
+                input.required = true;
+                
+                const label = document.createElement('label');
+                label.htmlFor = id;
+                label.textContent = option;
+                
+                div.appendChild(input);
+                div.appendChild(label);
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('op1a').addEventListener('change', function() {
+            if(this.checked) {
+                tipoCliente.tipo = 'empresario';
+                renderConditionalQuestions();
+            }
+        });
+
+        document.getElementById('op1b').addEventListener('change', function() {
+            if(this.checked) {
+                tipoCliente.tipo = 'particular';
+                renderConditionalQuestions();
+            }
+        });
+
+        function renderConditionalQuestions() {
+            const tipo = tipoCliente.tipo;
+            
+            // Pregunta 2: Tipo de Propiedad
+            renderConditionalQuestion('tipoPropiedad', opcionesCondicionales.tipoPropiedad[tipo]);
+            
+            // Pregunta 5: Responsable
+            renderConditionalQuestion('responsable', opcionesCondicionales.responsable[tipo]);
+            
+            // Pregunta 6: Frecuencia
+            renderConditionalQuestion('frecuencia', opcionesCondicionales.frecuencia[tipo]);
+            
+            // Pregunta 7: Desafío
+            renderConditionalQuestion('desafio', opcionesCondicionales.desafio[tipo]);
+            
+            // Pregunta 8: Frecuencia Pruebas
+            renderConditionalQuestion('frecuenciaPruebas', opcionesCondicionales.frecuenciaPruebas[tipo]);
+            
+            // Pregunta 9: Problemas Calidad
+            renderConditionalQuestion('problemasCalidad', opcionesCondicionales.problemasCalidad[tipo]);
+            
+            // Pregunta 10: Gasto Mensual
+            renderConditionalQuestion('gastoMensual', opcionesCondicionales.gastoMensual[tipo]);
+            
+            // Pregunta 12: Subtítulo Monitoreo
+            const subtituloMonitoreo = document.getElementById('subtituloMonitoreo');
+            if(tipo === 'empresario') {
+                subtituloMonitoreo.innerHTML = '<div class="question-subtitle">Considera que debes supervisar múltiples operaciones</div>';
+            } else {
+                subtituloMonitoreo.innerHTML = '<div class="question-subtitle">Para cuando te vas de casa o por tranquilidad</div>';
+            }
+            
+            // Pregunta 14: Características
+            renderConditionalQuestion('caracteristicas', opcionesCondicionales.caracteristicas[tipo]);
+            
+            // Pregunta 16: Internet
+            renderConditionalQuestion('internet', opcionesCondicionales.internet[tipo]);
+            
+            // Pregunta 18: Disposición Invertir
+            renderConditionalQuestion('disposicionInvertir', opcionesCondicionales.disposicionInvertir[tipo]);
+            
+            // Pregunta 19: Rango Precio
+            renderConditionalQuestion('rangoPrecio', opcionesCondicionales.rangoPrecio[tipo]);
+            
+            // Pregunta 20: Retorno Esperado
+            renderConditionalQuestion('retornoEsperado', opcionesCondicionales.retornoEsperado[tipo]);
+            
+            // Pregunta 21: Ahorro Mensual
+            renderConditionalQuestion('ahorroMensual', opcionesCondicionales.ahorroMensual[tipo]);
+            
+            // Pregunta 24: Subtítulo Normativas
+            const subtituloNormativas = document.getElementById('subtituloNormativas');
+            if(tipo === 'empresario') {
+                subtituloNormativas.innerHTML = '<div class="question-subtitle">Considerando que es responsabilidad legal</div>';
+            } else {
+                subtituloNormativas.innerHTML = '<div class="question-subtitle">Para la seguridad de tu familia</div>';
+            }
+            
+            // Pregunta 25: Reportes
+            renderConditionalQuestion('reportes', opcionesCondicionales.reportes[tipo]);
+            
+            // Pregunta 28: Obstáculo
+            renderConditionalQuestion('obstaculo', opcionesCondicionales.obstaculo[tipo]);
+            
+            // Pregunta 30: Cliente Piloto
+            renderConditionalQuestion('clientePiloto', opcionesCondicionales.clientePiloto[tipo]);
+        }
+
+        function showQuestion(n) {
+            const questions = document.querySelectorAll('.question-group');
+            
+            if(n >= questions.length) {
+                n = questions.length - 1;
+            }
+            if(n < 0) {
+                n = 0;
+            }
+            
+            questions.forEach(q => q.classList.remove('active'));
+            questions[n].classList.add('active');
+            
+            // Actualizar botones
+            document.getElementById('btnPrev').disabled = n === 0;
+            document.getElementById('btnNext').style.display = n === questions.length - 1 ? 'none' : 'block';
+            document.getElementById('btnSubmit').style.display = n === questions.length - 1 ? 'block' : 'none';
+            
+            // Actualizar contador
+            document.getElementById('pageCounter').textContent = `Pregunta ${n + 1} de ${questions.length}`;
+            
+            // Actualizar barra de progreso
+            const progress = ((n + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            window.scrollTo(0, 0);
+        }
+
+        function nextQuestion() {
+            if(validateCurrentQuestion()) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function previousQuestion() {
+            currentQuestion--;
+            showQuestion(currentQuestion);
+        }
+
+        function validateCurrentQuestion() {
+            const questions = document.querySelectorAll('.question-group');
+            const currentGroup = questions[currentQuestion];
+            const inputs = currentGroup.querySelectorAll('input[required], textarea[required]');
+            
+            let isValid = true;
+            inputs.forEach(input => {
+                if(input.type === 'radio' || input.type === 'checkbox') {
+                    const name = input.name;
+                    const checked = document.querySelector(`input[name="${name}"]:checked`);
+                    if(!checked && input.required) {
+                        isValid = false;
+                        input.style.borderColor = '#e74c3c';
+                    }
+                } else if(input.type === 'email') {
+                    if(!input.value.includes('@')) {
+                        isValid = false;
+                        input.style.borderColor = '#e74c3c';
+                    }
+                } else if(input.value.trim() === '' && input.required) {
+                    isValid = false;
+                    input.style.borderColor = '#e74c3c';
+                }
+            });
+            
+            if(!isValid) {
+                alert('Por favor, completa todos los campos obligatorios');
+            }
+            return isValid;
+        }
+
+        function submitForm() {
+            if(!validateCurrentQuestion()) return;
+            
+            // Recopilar datos
+            const formElement = document.querySelector('.content');
+            const inputs = formElement.querySelectorAll('input, textarea');
+            
+            const data = {
+                tipoCliente: document.querySelector('input[name="tipoCliente"]:checked')?.value || '',
+                respuestas: {}
+            };
+            
+            inputs.forEach(input => {
+                if(input.type === 'radio') {
+                    if(input.checked) {
+                        data.respuestas[input.name] = input.value;
+                    }
+                } else if(input.type === 'checkbox') {
+                    if(input.checked) {
+                        if(!data.respuestas[input.name]) {
+                            data.respuestas[input.name] = [];
+                        }
+                        data.respuestas[input.name].push(input.value);
+                    }
+                } else if(input.type === 'email' || input.type === 'tel' || input.type === 'text') {
+                    if(input.value) {
+                        data.respuestas[input.name] = input.value;
+                    }
+                } else if(input.tagName === 'TEXTAREA') {
+                    if(input.value) {
+                        data.respuestas[input.name] = input.value;
+                    }
+                }
+            });
+            
+            // Guardar en localStorage
+            localStorage.setItem('encuestaAlbercas', JSON.stringify(data));
+            
+            // Enviar datos (simulado)
+            console.log('Datos de encuesta:', data);
+            
+            // Mostrar mensaje de éxito
+            document.querySelectorAll('.question-group').forEach(q => q.classList.remove('active'));
+            document.getElementById('successMessage').classList.add('show');
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('pageCounter').style.display = 'none';
+            
+            // En producción, aquí enviarías los datos a tu servidor
+            // fetch('/api/encuesta', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(data)
+            // });
+        }
+
+        // Inicializar
+        showQuestion(0);
+    </script>
+</body>
+</html>
